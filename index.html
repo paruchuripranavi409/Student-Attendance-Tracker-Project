@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Student Attendance Tracker">
+<title>Student Attendance Tracker</title>
+</head>
+<body>
+<header>
+<h1>Student Attendance Tracker</h1>
+<p>Manage and monitor student attendance records</p>
+</header>
+<nav>
+<a href="#addStudent">Add Student</a> |
+<a href="#markAttendance">Mark Attendance</a> |
+<a href="#summary">Attendance Summary</a> |
+<a href="#history">Attendance History</a>
+</nav>
+<main>
+<section id="addStudent">
+<h2>Add Student Details</h2>
+<form>
+<label for="studentName">Student Name:</label>
+<input type="text" id="studentName" name="studentName" placeholder="Enter student name" required>
+<br><br>
+<label for="rollNumber">Roll Number:</label>
+<input type="text" id="rollNumber" name="rollNumber" placeholder="Enter roll number" required>
+<br><br>
+<label for="email">Email:</label>
+<input type="email" id="email" name="email" placeholder="Enter email address" required>
+<br><br>
+<label for="department">Department:</label>
+<select id="department" name="department" required>
+<option value="">Select Department</option>
+<option value="CSE">CSE</option>
+<option value="ECE">ECE</option>
+<option value="IT">IT</option>
+<option value="AIML">AI & ML</option>
+</select>
+<br><br>
+<label for="year">Academic Year:</label>
+<select id="year" name="year" required>
+<option value="">Select Year</option>
+<option value="1">First Year</option>
+<option value="2">Second Year</option>
+<option value="3">Third Year</option>
+<option value="4">Fourth Year</option>
+</select>
+<br><br>
+<button type="submit">Add Student</button>
+<button type="reset">Clear</button>
+</form>
+</section>
+<hr>
+<section id="markAttendance">
+<h2>Mark Attendance</h2>
+<form>
+<label for="attendanceDate">Date:</label>
+<input type="date" id="attendanceDate" name="attendanceDate" required>
+<br><br>
+<label for="attendanceRoll">Roll Number:</label>
+<input type="text" id="attendanceRoll" name="attendanceRoll" placeholder="Enter roll number" required>
+<br><br>
+<label for="status">Attendance Status:</label>
+<select id="status" name="status" required>
+<option value="">Select Status</option>
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+<br><br>
+<button type="submit">Submit Attendance</button>
+<button type="reset">Clear</button>
+</form>
+</section>
+<hr>
+<section id="summary">
+<h2>Attendance Summary</h2>
+<table border="1">
+<thead>
+<tr>
+<th>Total Students</th>
+<th>Present</th>
+<th>Absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr>
+<section id="history">
+<h2>Attendance History</h2>
+<table border="1">
+<thead>
+<tr>
+<th>Roll Number</th>
+<th>Student Name</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Student 1</td>
+<td>2026-12-01</td>
+<td>Present</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Student 2</td>
+<td>2026-12-01</td>
+<td>Absent</td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr>
+<section>
+<h2>Attendance Information</h2>
+<article>
+<h3>Purpose</h3>
+<p>The Student Attendance Tracker helps teachers record and monitor student attendance easily.</p>
+</article>
+<article>
+<h3>Attendance Percentage</h3>
+<p>Attendance Percentage = (Number of Classes Attended / Total Number of Classes) × 100</p>
+</article>
+</section>
+</main>
+<footer>
+<p>Student Attendance Tracker | Academic Project</p>
+</footer>
+</body>
+</html>
