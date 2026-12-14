@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Attendance Tracker</title>
+<style>
+*{
+    box-sizing:border-box;
+}
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f5f9;
+    margin:0;
+    padding:20px;
+}
+header{
+    background:#243b64;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+main{
+    max-width:800px;
+    margin:20px auto;
+}
+section{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+}
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+input,select,button{
+    padding:10px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+button{
+    background:#243b64;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#385b91;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+th{
+    background:#243b64;
+    color:white;
+}
+@media(max-width:600px){
+    body{
+        padding:10px;
+    }
+    section{
+        padding:12px;
+    }
+    table{
+        font-size:13px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Student Attendance Tracker</h1>
+<p>Manage Student Attendance</p>
+</header>
+
+<main>
+<section>
+<h2>Student Details</h2>
+<form id="attendanceForm">
+<label for="studentName">Student Name:</label>
+<input type="text" id="studentName" placeholder="Enter student name" required>
+
+<label for="rollNumber">Roll Number:</label>
+<input type="text" id="rollNumber" placeholder="Enter roll number" required>
+
+<label for="attendanceDate">Date:</label>
+<input type="date" id="attendanceDate" required>
+
+<label for="attendanceStatus">Attendance Status:</label>
+<select id="attendanceStatus">
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+
+<button type="submit">Submit Attendance</button>
+</form>
+</section>
+
+<section>
+<h2>Attendance Records</h2>
+<table>
+<thead>
+<tr>
+<th>Student Name</th>
+<th>Roll Number</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="attendanceTable">
+</tbody>
+</table>
+</section>
+</main>
+
+<script>
+let attendanceRecords=[];
+
+document.getElementById("attendanceForm").addEventListener("submit",function(event){
+    event.preventDefault();
+
+    let name=document.getElementById("studentName").value;
+    let roll=document.getElementById("rollNumber").value;
+    let date=document.getElementById("attendanceDate").value;
+    let status=document.getElementById("attendanceStatus").value;
+
+    let record={
+        studentName:name,
+        rollNumber:roll,
+        date:date,
+        status:status
+    };
+
+    attendanceRecords.push(record);
+
+    let table=document.getElementById("attendanceTable");
+    let row=document.createElement("tr");
+
+    row.innerHTML=
+        "<td>"+name+"</td>"+
+        "<td>"+roll+"</td>"+
+        "<td>"+date+"</td>"+
+        "<td>"+status+"</td>";
+
+    table.appendChild(row);
+
+    document.getElementById("attendanceForm").reset();
+});
+</script>
+
+</body>
+</html>
